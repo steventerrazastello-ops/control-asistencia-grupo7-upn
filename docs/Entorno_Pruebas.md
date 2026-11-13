@@ -4,7 +4,7 @@
 
 - Repositorio Git local: ControlAsistenciaG7.
 - Rama principal: main.
-- Etiquetas previstas: v1.1.0 y v3.0.0.
+- Etiquetas verificadas: v1.1.0, v3.0.0 y v3.0.1.
 
 ## Software
 

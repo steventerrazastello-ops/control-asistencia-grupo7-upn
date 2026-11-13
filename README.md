@@ -17,6 +17,7 @@ No sustituye ni modifica el sistema SIGA legado ni sus datos productivos.
 - v1.1.0: incremento funcional aproximado del 50 %.
 - v3.0.0: caso de uso principal completado con turnos nocturnos,
   feriados y justificaciones.
+- v3.0.1: versión verificada con pruebas unitarias y automatización funcional WPF.
 
 ## Tecnología
 

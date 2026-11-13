@@ -4,7 +4,7 @@
 
 - Caso: CP-CA-010.
 - Flujo: procesar una jornada con tardanza.
-- Aplicación: ControlAsistencia.App v3.0.0.
+- Aplicación: ControlAsistencia.App v3.0.1.
 - Herramienta: Windows UI Automation mediante PowerShell.
 
 ## Justificación de la herramienta
