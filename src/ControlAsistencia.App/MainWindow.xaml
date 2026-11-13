@@ -176,8 +176,7 @@
                                FontWeight="Bold"
                                Foreground="#17365D"
                                TextWrapping="Wrap"
-                               AutomationProperties.AutomationId="ResultStatusText"
-                               AutomationProperties.Name="Estado de asistencia"/>
+                               AutomationProperties.AutomationId="ResultStatusText"/>
                     <TextBlock x:Name="LateMinutesText"
                                Text="Minutos de tardanza: -"
                                Margin="0,18,0,0"
@@ -193,8 +192,7 @@
                                Margin="0,18,0,0"
                                TextWrapping="Wrap"
                                Foreground="#404040"
-                               AutomationProperties.AutomationId="ResultDetailsText"
-                               AutomationProperties.Name="Detalle del resultado"/>
+                               AutomationProperties.AutomationId="ResultDetailsText"/>
                     <Separator Margin="0,22,0,18"/>
                     <TextBlock Text="Cobertura del flujo"
                                FontWeight="SemiBold"
