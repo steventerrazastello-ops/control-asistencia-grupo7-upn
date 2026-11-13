@@ -130,7 +130,7 @@ try {
 
     $result = [ordered]@{
         id = 'CP-CA-010'
-        version = 'v3.0.0'
+        version = 'v3.0.1'
         tool = 'Windows UI Automation'
         started_at = $startedAt.ToString('o')
         finished_at = (Get-Date).ToString('o')

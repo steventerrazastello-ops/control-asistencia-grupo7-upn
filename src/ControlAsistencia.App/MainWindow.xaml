@@ -23,7 +23,7 @@
                            Foreground="White"
                            FontSize="28"
                            FontWeight="Bold"/>
-                <TextBlock Text="Procesamiento de jornada diaria - versión 3.0"
+                <TextBlock Text="Procesamiento de jornada diaria - versión 3.0.1"
                            Foreground="#DCE6F1"
                            FontSize="14"
                            Margin="0,6,0,0"/>
