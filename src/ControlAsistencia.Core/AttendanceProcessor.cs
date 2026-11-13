@@ -104,7 +104,9 @@ public sealed class AttendanceProcessor
             return 0;
         }
 
-        var difference = (int)(request.Entry.Value - request.ScheduleStart).TotalMinutes;
+        var scheduleStart = request.WorkDate.ToDateTime(request.ScheduleStart);
+        var entry = request.WorkDate.ToDateTime(request.Entry.Value);
+        var difference = (int)(entry - scheduleStart).TotalMinutes;
         return Math.Max(0, difference - request.ToleranceMinutes);
     }
 }
