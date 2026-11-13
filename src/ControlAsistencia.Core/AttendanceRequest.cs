@@ -4,6 +4,9 @@ public sealed record AttendanceRequest(
     string WorkerCode,
     DateOnly WorkDate,
     TimeOnly ScheduleStart,
+    TimeOnly ScheduleEnd,
     int ToleranceMinutes,
     TimeOnly? Entry,
-    TimeOnly? Exit);
+    TimeOnly? Exit,
+    bool IsHoliday,
+    bool HasApprovedJustification);

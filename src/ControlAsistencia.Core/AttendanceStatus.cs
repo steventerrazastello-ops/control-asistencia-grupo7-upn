@@ -5,5 +5,7 @@ public enum AttendanceStatus
     Puntual,
     Tardanza,
     Incompleta,
-    Ausente
+    Ausente,
+    NoLaborable,
+    Justificada
 }

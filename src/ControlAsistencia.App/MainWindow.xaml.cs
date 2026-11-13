@@ -21,9 +21,12 @@ public partial class MainWindow : Window
                 WorkerCodeTextBox.Text.Trim(),
                 DateOnly.ParseExact(WorkDateTextBox.Text.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture),
                 TimeOnly.ParseExact(ScheduleStartTextBox.Text.Trim(), "HH:mm", CultureInfo.InvariantCulture),
+                TimeOnly.ParseExact(ScheduleEndTextBox.Text.Trim(), "HH:mm", CultureInfo.InvariantCulture),
                 int.Parse(ToleranceTextBox.Text.Trim(), CultureInfo.InvariantCulture),
                 ParseOptionalTime(EntryTextBox.Text),
-                ParseOptionalTime(ExitTextBox.Text));
+                ParseOptionalTime(ExitTextBox.Text),
+                HolidayCheckBox.IsChecked is true,
+                JustificationCheckBox.IsChecked is true);
 
             var result = _processor.Process(request);
             ResultStatusText.Text = result.Status.ToString();

@@ -5,9 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="Control de Asistencia - Grupo 7"
-        Height="650"
+        Height="790"
         Width="860"
-        MinHeight="620"
+        MinHeight="740"
         MinWidth="820"
         WindowStartupLocation="CenterScreen">
     <Grid Background="#F5F7FA">
@@ -23,7 +23,7 @@
                            Foreground="White"
                            FontSize="28"
                            FontWeight="Bold"/>
-                <TextBlock Text="Procesamiento de jornada diaria - versión 1.1"
+                <TextBlock Text="Procesamiento de jornada diaria - versión 3.0"
                            Foreground="#DCE6F1"
                            FontSize="14"
                            Margin="0,6,0,0"/>
@@ -45,6 +45,9 @@
                     Margin="0,0,12,0">
                 <Grid>
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -92,35 +95,58 @@
                              AutomationProperties.AutomationId="ScheduleStartTextBox"
                              AutomationProperties.Name="Inicio de horario"/>
 
-                    <TextBlock Grid.Row="4" Text="Tolerancia (min)" VerticalAlignment="Center" Margin="0,0,12,12"/>
-                    <TextBox x:Name="ToleranceTextBox"
+                    <TextBlock Grid.Row="4" Text="Fin de horario" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBox x:Name="ScheduleEndTextBox"
                              Grid.Row="4" Grid.Column="1"
+                             Text="17:00"
+                             Margin="0,0,0,12"
+                             Padding="8"
+                             AutomationProperties.AutomationId="ScheduleEndTextBox"
+                             AutomationProperties.Name="Fin de horario"/>
+
+                    <TextBlock Grid.Row="5" Text="Tolerancia (min)" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBox x:Name="ToleranceTextBox"
+                             Grid.Row="5" Grid.Column="1"
                              Text="10"
                              Margin="0,0,0,12"
                              Padding="8"
                              AutomationProperties.AutomationId="ToleranceTextBox"
                              AutomationProperties.Name="Tolerancia en minutos"/>
 
-                    <TextBlock Grid.Row="5" Text="Entrada" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBlock Grid.Row="6" Text="Entrada" VerticalAlignment="Center" Margin="0,0,12,12"/>
                     <TextBox x:Name="EntryTextBox"
-                             Grid.Row="5" Grid.Column="1"
+                             Grid.Row="6" Grid.Column="1"
                              Text="08:12"
                              Margin="0,0,0,12"
                              Padding="8"
                              AutomationProperties.AutomationId="EntryTextBox"
                              AutomationProperties.Name="Hora de entrada"/>
 
-                    <TextBlock Grid.Row="6" Text="Salida" VerticalAlignment="Center" Margin="0,0,12,18"/>
+                    <TextBlock Grid.Row="7" Text="Salida" VerticalAlignment="Center" Margin="0,0,12,12"/>
                     <TextBox x:Name="ExitTextBox"
-                             Grid.Row="6" Grid.Column="1"
+                             Grid.Row="7" Grid.Column="1"
                              Text="17:00"
-                             Margin="0,0,0,18"
+                             Margin="0,0,0,12"
                              Padding="8"
                              AutomationProperties.AutomationId="ExitTextBox"
                              AutomationProperties.Name="Hora de salida"/>
 
+                    <CheckBox x:Name="HolidayCheckBox"
+                              Grid.Row="8" Grid.ColumnSpan="2"
+                              Content="La fecha es feriado"
+                              Margin="0,0,0,10"
+                              AutomationProperties.AutomationId="HolidayCheckBox"
+                              AutomationProperties.Name="La fecha es feriado"/>
+
+                    <CheckBox x:Name="JustificationCheckBox"
+                              Grid.Row="9" Grid.ColumnSpan="2"
+                              Content="Existe justificación aprobada"
+                              Margin="0,0,0,18"
+                              AutomationProperties.AutomationId="JustificationCheckBox"
+                              AutomationProperties.Name="Existe justificación aprobada"/>
+
                     <Button x:Name="ProcessButton"
-                            Grid.Row="7" Grid.ColumnSpan="2"
+                            Grid.Row="10" Grid.ColumnSpan="2"
                             Content="Procesar asistencia"
                             Height="42"
                             Background="#17365D"
@@ -169,6 +195,13 @@
                                Foreground="#404040"
                                AutomationProperties.AutomationId="ResultDetailsText"
                                AutomationProperties.Name="Detalle del resultado"/>
+                    <Separator Margin="0,22,0,18"/>
+                    <TextBlock Text="Cobertura del flujo"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Jornada diurna y nocturna&#x0a;Tolerancia y tardanza&#x0a;Ausencia y jornada incompleta&#x0a;Feriado y justificación"
+                               LineHeight="24"
+                               Foreground="#404040"/>
                 </StackPanel>
             </Border>
         </Grid>

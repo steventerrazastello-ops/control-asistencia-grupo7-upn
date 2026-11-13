@@ -7,7 +7,9 @@ No sustituye ni modifica el sistema SIGA legado ni sus datos productivos.
 
 - Registrar datos sintéticos de una jornada.
 - Aplicar horario y tolerancia.
-- Clasificar puntualidad, tardanza, ausencia y jornada incompleta.
+- Clasificar puntualidad, tardanza, ausencia, jornada incompleta, feriado y
+  justificación.
+- Calcular correctamente jornadas que cruzan medianoche.
 - Mantener identificadores accesibles para automatización WPF.
 
 ## Versiones

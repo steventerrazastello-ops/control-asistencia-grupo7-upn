@@ -18,8 +18,26 @@ public sealed class AttendanceProcessor
                 "La tolerancia no puede ser negativa.");
         }
 
+        if (request.IsHoliday)
+        {
+            return new AttendanceResult(
+                AttendanceStatus.NoLaborable,
+                0,
+                null,
+                "La fecha está configurada como feriado.");
+        }
+
         if (request.Entry is null)
         {
+            if (request.HasApprovedJustification)
+            {
+                return new AttendanceResult(
+                    AttendanceStatus.Justificada,
+                    0,
+                    null,
+                    "La ausencia tiene una justificación aprobada.");
+            }
+
             return new AttendanceResult(
                 AttendanceStatus.Ausente,
                 0,
@@ -29,6 +47,15 @@ public sealed class AttendanceProcessor
 
         if (request.Exit is null)
         {
+            if (request.HasApprovedJustification)
+            {
+                return new AttendanceResult(
+                    AttendanceStatus.Justificada,
+                    CalculateLateMinutes(request),
+                    null,
+                    "La jornada incompleta tiene una justificación aprobada.");
+            }
+
             return new AttendanceResult(
                 AttendanceStatus.Incompleta,
                 CalculateLateMinutes(request),
@@ -36,15 +63,11 @@ public sealed class AttendanceProcessor
                 "Existe entrada, pero falta la marcación de salida.");
         }
 
-        if (request.Exit < request.Entry)
-        {
-            throw new ArgumentException(
-                "La versión 1.1 todavía no procesa jornadas que cruzan medianoche.",
-                nameof(request));
-        }
-
         var lateMinutes = CalculateLateMinutes(request);
-        var workedMinutes = (int)(request.Exit.Value - request.Entry.Value).TotalMinutes;
+        var workedMinutes = CalculateWorkedMinutes(
+            request.WorkDate,
+            request.Entry.Value,
+            request.Exit.Value);
         var status = lateMinutes == 0
             ? AttendanceStatus.Puntual
             : AttendanceStatus.Tardanza;
@@ -56,6 +79,22 @@ public sealed class AttendanceProcessor
             lateMinutes == 0
                 ? "Ingreso dentro de la tolerancia."
                 : $"Ingreso con {lateMinutes} minuto(s) de tardanza.");
+    }
+
+    private static int CalculateWorkedMinutes(
+        DateOnly workDate,
+        TimeOnly entry,
+        TimeOnly exit)
+    {
+        var entryDateTime = workDate.ToDateTime(entry);
+        var exitDateTime = workDate.ToDateTime(exit);
+
+        if (exitDateTime <= entryDateTime)
+        {
+            exitDateTime = exitDateTime.AddDays(1);
+        }
+
+        return (int)(exitDateTime - entryDateTime).TotalMinutes;
     }
 
     private static int CalculateLateMinutes(AttendanceRequest request)
