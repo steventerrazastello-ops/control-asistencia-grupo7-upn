@@ -1,0 +1,182 @@
+<Window x:Class="ControlAsistencia.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Control de Asistencia - Grupo 7"
+        Height="650"
+        Width="860"
+        MinHeight="620"
+        MinWidth="820"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#F5F7FA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#17365D" Padding="28,22">
+            <StackPanel>
+                <TextBlock Text="Control de Asistencia"
+                           Foreground="White"
+                           FontSize="28"
+                           FontWeight="Bold"/>
+                <TextBlock Text="Procesamiento de jornada diaria - versión 1.1"
+                           Foreground="#DCE6F1"
+                           FontSize="14"
+                           Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="0.9*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#D9D9D9"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="22"
+                    Margin="0,0,12,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                               Text="Datos de la jornada"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,18"/>
+
+                    <TextBlock Grid.Row="1" Text="Código del trabajador" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBox x:Name="WorkerCodeTextBox"
+                             Grid.Row="1" Grid.Column="1"
+                             Text="G7002"
+                             Margin="0,0,0,12"
+                             Padding="8"
+                             AutomationProperties.AutomationId="WorkerCodeTextBox"
+                             AutomationProperties.Name="Código del trabajador"/>
+
+                    <TextBlock Grid.Row="2" Text="Fecha" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBox x:Name="WorkDateTextBox"
+                             Grid.Row="2" Grid.Column="1"
+                             Text="2026-10-20"
+                             Margin="0,0,0,12"
+                             Padding="8"
+                             AutomationProperties.AutomationId="WorkDateTextBox"
+                             AutomationProperties.Name="Fecha de trabajo"/>
+
+                    <TextBlock Grid.Row="3" Text="Inicio de horario" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBox x:Name="ScheduleStartTextBox"
+                             Grid.Row="3" Grid.Column="1"
+                             Text="08:00"
+                             Margin="0,0,0,12"
+                             Padding="8"
+                             AutomationProperties.AutomationId="ScheduleStartTextBox"
+                             AutomationProperties.Name="Inicio de horario"/>
+
+                    <TextBlock Grid.Row="4" Text="Tolerancia (min)" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBox x:Name="ToleranceTextBox"
+                             Grid.Row="4" Grid.Column="1"
+                             Text="10"
+                             Margin="0,0,0,12"
+                             Padding="8"
+                             AutomationProperties.AutomationId="ToleranceTextBox"
+                             AutomationProperties.Name="Tolerancia en minutos"/>
+
+                    <TextBlock Grid.Row="5" Text="Entrada" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                    <TextBox x:Name="EntryTextBox"
+                             Grid.Row="5" Grid.Column="1"
+                             Text="08:12"
+                             Margin="0,0,0,12"
+                             Padding="8"
+                             AutomationProperties.AutomationId="EntryTextBox"
+                             AutomationProperties.Name="Hora de entrada"/>
+
+                    <TextBlock Grid.Row="6" Text="Salida" VerticalAlignment="Center" Margin="0,0,12,18"/>
+                    <TextBox x:Name="ExitTextBox"
+                             Grid.Row="6" Grid.Column="1"
+                             Text="17:00"
+                             Margin="0,0,0,18"
+                             Padding="8"
+                             AutomationProperties.AutomationId="ExitTextBox"
+                             AutomationProperties.Name="Hora de salida"/>
+
+                    <Button x:Name="ProcessButton"
+                            Grid.Row="7" Grid.ColumnSpan="2"
+                            Content="Procesar asistencia"
+                            Height="42"
+                            Background="#17365D"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            Click="ProcessButton_Click"
+                            AutomationProperties.AutomationId="ProcessButton"
+                            AutomationProperties.Name="Procesar asistencia"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="White"
+                    BorderBrush="#D9D9D9"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="22"
+                    Margin="12,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Resultado"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,18"/>
+                    <TextBlock x:Name="ResultStatusText"
+                               Text="Pendiente"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               Foreground="#17365D"
+                               TextWrapping="Wrap"
+                               AutomationProperties.AutomationId="ResultStatusText"
+                               AutomationProperties.Name="Estado de asistencia"/>
+                    <TextBlock x:Name="LateMinutesText"
+                               Text="Minutos de tardanza: -"
+                               Margin="0,18,0,0"
+                               FontSize="14"
+                               AutomationProperties.AutomationId="LateMinutesText"/>
+                    <TextBlock x:Name="WorkedMinutesText"
+                               Text="Minutos trabajados: -"
+                               Margin="0,8,0,0"
+                               FontSize="14"
+                               AutomationProperties.AutomationId="WorkedMinutesText"/>
+                    <TextBlock x:Name="ResultDetailsText"
+                               Text="Complete los datos y procese la jornada."
+                               Margin="0,18,0,0"
+                               TextWrapping="Wrap"
+                               Foreground="#404040"
+                               AutomationProperties.AutomationId="ResultDetailsText"
+                               AutomationProperties.Name="Detalle del resultado"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <StatusBar Grid.Row="2" Background="#EAF0F7">
+            <TextBlock x:Name="EnvironmentText"
+                       Text="Entorno académico | Grupo 7 | Datos sintéticos"
+                       AutomationProperties.AutomationId="EnvironmentText"/>
+        </StatusBar>
+    </Grid>
+</Window>

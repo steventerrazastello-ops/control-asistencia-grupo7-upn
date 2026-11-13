@@ -1,0 +1,11 @@
+Id;Historia;Nivel;Escenario;Datos;Resultado esperado;Prioridad
+CP-CA-001;HU-CA-01;Unitario;Ingreso dentro de tolerancia;08:00|10|08:09|17:00;Puntual y 0 minutos de tardanza;Crítica
+CP-CA-002;HU-CA-01;Unitario;Ingreso en límite de tolerancia;08:00|10|08:10|17:00;Puntual y 0 minutos de tardanza;Crítica
+CP-CA-003;HU-CA-01;Unitario;Ingreso fuera de tolerancia;08:00|10|08:12|17:00;Tardanza de 2 minutos;Crítica
+CP-CA-004;HU-CA-01;Unitario;Sin marcación de entrada;08:00|10||;Ausente;Alta
+CP-CA-005;HU-CA-02;Unitario;Entrada sin salida;08:00|10|07:59|;Incompleta;Alta
+CP-CA-006;HU-CA-03;Unitario;Turno cruza medianoche;22:00|0|22:00|06:00;480 minutos trabajados;Alta
+CP-CA-007;HU-CA-04;Unitario;Feriado sin marcaciones;Feriado=true;NoLaborable;Alta
+CP-CA-008;HU-CA-05;Unitario;Jornada incompleta justificada;Entrada=08:00|Justificación=true;Justificada;Alta
+CP-CA-009;HU-CA-06;Unitario;Tolerancia negativa;Tolerancia=-1;Error de validación;Alta
+CP-CA-010;HU-CA-01;Funcional;Procesar tardanza desde la interfaz;G7002|08:00|10|08:12|17:00;Estado Tardanza y 2 minutos;Crítica

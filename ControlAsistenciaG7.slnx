@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ControlAsistencia.App/ControlAsistencia.App.csproj" />
+    <Project Path="src/ControlAsistencia.Core/ControlAsistencia.Core.csproj" />
+  </Folder>
+</Solution>

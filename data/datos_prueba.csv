@@ -1,0 +1,8 @@
+Caso,Trabajador,Fecha,InicioHorario,FinHorario,Tolerancia,Entrada,Salida,Feriado,Justificada
+PUNTUAL,G7001,2026-10-20,08:00,17:00,10,07:56,17:03,false,false
+LIMITE,G7002,2026-10-20,08:00,17:00,10,08:10,17:00,false,false
+TARDANZA,G7002,2026-10-21,08:00,17:00,10,08:12,17:00,false,false
+INCOMPLETA,G7002,2026-10-22,08:00,17:00,10,07:59,,false,false
+NOCTURNO,G7003,2026-10-20,22:00,06:00,0,22:00,06:00,false,false
+FERIADO,G7001,2026-10-23,08:00,17:00,10,,,true,false
+JUSTIFICADA,G7001,2026-10-21,08:00,17:00,10,08:00,,false,true
