@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/ControlAsistencia.App/ControlAsistencia.App.csproj" />
     <Project Path="src/ControlAsistencia.Core/ControlAsistencia.Core.csproj" />
+    <Project Path="src/ControlAsistencia.Web/ControlAsistencia.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ControlAsistencia.UnitTests/ControlAsistencia.UnitTests.csproj" />

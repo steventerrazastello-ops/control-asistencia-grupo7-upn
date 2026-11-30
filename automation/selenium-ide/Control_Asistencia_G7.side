@@ -1,0 +1,91 @@
+{
+  "id": "6977d818-6599-4d47-a6c0-725e0f639cf8",
+  "version": "2.0",
+  "name": "Control de Asistencia - Grupo 7",
+  "url": "http://127.0.0.1:5087",
+  "tests": [{
+    "id": "86beb627-2327-4273-aa2f-0c7be641c93c",
+    "name": "CP-CA-010 - Procesar jornada con tardanza",
+    "commands": [{
+      "id": "0fd54a4e-7d43-4543-9787-90e380ec67c1",
+      "comment": "Abrir la interfaz web del módulo Control de Asistencia",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "06dd50a7-104b-4eb4-bdb3-af119aa6b389",
+      "comment": "Establecer un tamaño reproducible para la evidencia",
+      "command": "setWindowSize",
+      "target": "1440x1000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "18eea785-e29e-4b9d-b112-2e4bfd81457c",
+      "comment": "Registrar el código sintético del trabajador",
+      "command": "type",
+      "target": "id=worker-code",
+      "targets": [["id=worker-code", "id"], ["css=#worker-code", "css:finder"]],
+      "value": "G7002"
+    }, {
+      "id": "6f203d3f-d064-4197-9651-eb37f46914ba",
+      "comment": "Configurar tolerancia de diez minutos",
+      "command": "type",
+      "target": "id=tolerance-minutes",
+      "targets": [["id=tolerance-minutes", "id"], ["css=#tolerance-minutes", "css:finder"]],
+      "value": "10"
+    }, {
+      "id": "c5901d9d-e95d-41e3-aa2a-cfa4b5e76887",
+      "comment": "Registrar una entrada a las 08:12",
+      "command": "type",
+      "target": "id=entry-time",
+      "targets": [["id=entry-time", "id"], ["css=#entry-time", "css:finder"]],
+      "value": "08:12"
+    }, {
+      "id": "0c44e687-7b38-4cc3-a66d-3158ab31845d",
+      "comment": "Procesar el flujo principal",
+      "command": "click",
+      "target": "id=process-attendance",
+      "targets": [["id=process-attendance", "id"], ["css=#process-attendance", "css:finder"]],
+      "value": ""
+    }, {
+      "id": "2df649f8-be8d-4f27-ac1f-d2158ddd19eb",
+      "comment": "Esperar la respuesta asíncrona",
+      "command": "waitForElementVisible",
+      "target": "id=result-status",
+      "targets": [["id=result-status", "id"]],
+      "value": "5000"
+    }, {
+      "id": "c6897b63-cb36-49fe-aeb2-d7a901068d91",
+      "comment": "Comprobar la clasificación calculada",
+      "command": "assertText",
+      "target": "id=result-status",
+      "targets": [["id=result-status", "id"], ["css=#result-status", "css:finder"]],
+      "value": "Tardanza"
+    }, {
+      "id": "a4407175-2327-43f3-953e-51d0a67dc4d7",
+      "comment": "Comprobar los minutos fuera de tolerancia",
+      "command": "assertText",
+      "target": "id=late-minutes",
+      "targets": [["id=late-minutes", "id"], ["css=#late-minutes", "css:finder"]],
+      "value": "2"
+    }, {
+      "id": "d147fc55-5de7-4479-afd5-fbd6bbef1241",
+      "comment": "Comprobar el detalle funcional",
+      "command": "assertText",
+      "target": "id=result-detail",
+      "targets": [["id=result-detail", "id"], ["css=#result-detail", "css:finder"]],
+      "value": "Ingreso con 2 minuto(s) de tardanza."
+    }]
+  }],
+  "suites": [{
+    "id": "28bdbf46-498c-463e-b912-bf3b9e548371",
+    "name": "Flujo principal - Control de Asistencia",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["86beb627-2327-4273-aa2f-0c7be641c93c"]
+  }],
+  "urls": ["http://127.0.0.1:5087/"],
+  "plugins": []
+}

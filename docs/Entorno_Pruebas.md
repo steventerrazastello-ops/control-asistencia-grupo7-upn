@@ -24,5 +24,7 @@
 ## Evidencias
 
 - Resultados MSTest en formato TRX y texto.
-- Resultado de Windows UI Automation en JSON y texto.
-- Captura de la ventana WPF posterior a la ejecución automatizada.
+- Proyecto Selenium IDE, resultado JSON, log y capturas del SIDE Runner y de la
+  interfaz web.
+- Informe Cobertura XML y resultados TRX de la suite MSTest.
+- Informe HTML y JSON de accesibilidad generado con Lighthouse.

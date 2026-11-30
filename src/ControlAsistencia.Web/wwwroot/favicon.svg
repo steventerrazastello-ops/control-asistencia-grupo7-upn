@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Control de Asistencia">
+  <rect width="64" height="64" rx="12" fill="#17365d"/>
+  <path d="M18 14h28a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" fill="#fff"/>
+  <path d="M23 32l6 6 13-14" fill="none" stroke="#17365d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
