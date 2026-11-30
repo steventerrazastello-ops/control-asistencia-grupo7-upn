@@ -131,6 +131,55 @@ public sealed class AttendanceProcessorTests
         Assert.AreEqual(20, result.WorkedMinutes);
     }
 
+    [TestMethod]
+    public void Process_OvernightEntryAfterMidnight_UsesNextCalendarDay()
+    {
+        var result = _processor.Process(
+            CreateRequest(
+                scheduleStart: "22:00",
+                scheduleEnd: "06:00",
+                tolerance: 0,
+                entry: "00:05",
+                exit: "06:00"));
+
+        Assert.AreEqual(AttendanceStatus.Tardanza, result.Status);
+        Assert.AreEqual(125, result.LateMinutes);
+        Assert.AreEqual(355, result.WorkedMinutes);
+    }
+
+    [TestMethod]
+    public void Process_MissingEntryWithApprovedJustification_ReturnsJustified()
+    {
+        var result = _processor.Process(
+            CreateRequest(
+                entry: null,
+                exit: null,
+                hasApprovedJustification: true));
+
+        Assert.AreEqual(AttendanceStatus.Justificada, result.Status);
+        Assert.AreEqual(0, result.LateMinutes);
+        Assert.IsNull(result.WorkedMinutes);
+    }
+
+    [TestMethod]
+    public void Process_MissingExitAfterTolerance_PreservesLateMinutes()
+    {
+        var result = _processor.Process(
+            CreateRequest(entry: "08:15", exit: null));
+
+        Assert.AreEqual(AttendanceStatus.Incompleta, result.Status);
+        Assert.AreEqual(5, result.LateMinutes);
+        Assert.IsNull(result.WorkedMinutes);
+    }
+
+    [TestMethod]
+    public void Process_NullRequest_ThrowsArgumentNullException()
+    {
+        var action = () => _processor.Process(null!);
+
+        Assert.ThrowsExactly<ArgumentNullException>(action);
+    }
+
     private static AttendanceRequest CreateRequest(
         string workerCode = "G7001",
         string scheduleStart = "08:00",

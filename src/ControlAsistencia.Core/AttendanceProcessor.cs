@@ -64,10 +64,7 @@ public sealed class AttendanceProcessor
         }
 
         var lateMinutes = CalculateLateMinutes(request);
-        var workedMinutes = CalculateWorkedMinutes(
-            request.WorkDate,
-            request.Entry.Value,
-            request.Exit.Value);
+        var workedMinutes = CalculateWorkedMinutes(request);
         var status = lateMinutes == 0
             ? AttendanceStatus.Puntual
             : AttendanceStatus.Tardanza;
@@ -81,13 +78,14 @@ public sealed class AttendanceProcessor
                 : $"Ingreso con {lateMinutes} minuto(s) de tardanza.");
     }
 
-    private static int CalculateWorkedMinutes(
-        DateOnly workDate,
-        TimeOnly entry,
-        TimeOnly exit)
+    private static int CalculateWorkedMinutes(AttendanceRequest request)
     {
-        var entryDateTime = workDate.ToDateTime(entry);
-        var exitDateTime = workDate.ToDateTime(exit);
+        var entryDateTime = ResolveScheduledDateTime(
+            request,
+            request.Entry!.Value);
+        var exitDateTime = ResolveScheduledDateTime(
+            request,
+            request.Exit!.Value);
 
         if (exitDateTime <= entryDateTime)
         {
@@ -105,8 +103,23 @@ public sealed class AttendanceProcessor
         }
 
         var scheduleStart = request.WorkDate.ToDateTime(request.ScheduleStart);
-        var entry = request.WorkDate.ToDateTime(request.Entry.Value);
+        var entry = ResolveScheduledDateTime(request, request.Entry.Value);
         var difference = (int)(entry - scheduleStart).TotalMinutes;
         return Math.Max(0, difference - request.ToleranceMinutes);
+    }
+
+    private static DateTime ResolveScheduledDateTime(
+        AttendanceRequest request,
+        TimeOnly time)
+    {
+        var dateTime = request.WorkDate.ToDateTime(time);
+        var isOvernightSchedule = request.ScheduleEnd <= request.ScheduleStart;
+
+        if (isOvernightSchedule && time < request.ScheduleStart)
+        {
+            dateTime = dateTime.AddDays(1);
+        }
+
+        return dateTime;
     }
 }
