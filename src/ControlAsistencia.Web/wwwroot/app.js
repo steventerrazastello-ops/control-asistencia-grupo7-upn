@@ -48,7 +48,7 @@ form.addEventListener("submit", async (event) => {
     statusElement.textContent = "Error de validación";
     lateMinutesElement.textContent = "-";
     workedMinutesElement.textContent = "-";
-    detailElement.textContent = "Revisá los datos ingresados.";
+    detailElement.textContent = "Revise los datos ingresados.";
     errorElement.textContent = error.message;
     errorElement.hidden = false;
     resultPanel.focus();
