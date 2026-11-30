@@ -49,3 +49,9 @@ evidencias se generan con:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\automation\Run-SeleniumIDE.ps1
 ```
+
+## Documentación funcional
+
+- [Flujo funcional Procesar asistencia diaria](docs/Flujo_Funcional_Procesar_Asistencia.md)
+- [Historias de usuario y criterios de aceptación](docs/Historias_Usuario.md)
+- [Procedimiento de prueba funcional con Selenium IDE](docs/Procedimiento_Prueba_Selenium_IDE.md)
